@@ -84,11 +84,11 @@ window = tk.Tk()
 window.title("Calculator")
 window.configure(bg="#E0E0E0")
 
-# Entry field
+
 entry = tk.Entry(window, width=30, font=("Arial", 16), justify=tk.RIGHT)
 entry.grid(row=0, column=0, columnspan=4, padx=10, pady=10)
 
-# Button layout
+
 button_layout = [
     ("7", "8", "9", "/", "sin"),
     ("4", "5", "6", "*", "cos"),
@@ -97,7 +97,7 @@ button_layout = [
     ("(", ")", "²", "expo", "C")
 ]
 
-# Create buttons
+
 buttons = []
 for row_index, row in enumerate(button_layout):
     button_row = []
@@ -109,11 +109,11 @@ for row_index, row in enumerate(button_layout):
         button.bind("<Leave>", on_leave)
     buttons.append(button_row)
 
-# Customize specific buttons
-buttons[3][2].configure(bg="#FF9800", fg="#FFFFFF")  # "=" button
-buttons[3][4].configure(bg="#FF9800", fg="#FFFFFF")  # "√" button
 
-# Bind buttons to functions
+buttons[3][2].configure(bg="#FF9800", fg="#FFFFFF")  
+buttons[3][4].configure(bg="#FF9800", fg="#FFFFFF") 
+
+
 buttons[0][0].configure(command=lambda: entry.insert(tk.END, "7"))
 buttons[0][1].configure(command=lambda: entry.insert(tk.END, "8"))
 buttons[0][2].configure(command=lambda: entry.insert(tk.END, "9"))
